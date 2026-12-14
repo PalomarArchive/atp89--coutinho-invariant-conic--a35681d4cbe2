@@ -1,0 +1,184 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=16pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[scaled=.91]{helvet}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152F46}
+\definecolor{teal}{HTML}{006B66}
+\definecolor{pale}{HTML}{EBF5F3}
+\definecolor{muted}{HTML}{486276}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdfauthor={Amos Poznanski},pdftitle={A quadratic foliation with one invariant conic and unbounded index candidates}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\color{teal}\footnotesize DIFFERENTIAL EQUATIONS\quad /\quad INVARIANT CURVES}
+\fancyhead[R]{\sffamily\color{muted}\footnotesize PREPRINT\quad 14 DEC 2026}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyfoot[L]{\sffamily\color{muted}\footnotesize Local compatibility and invariant conics}
+\fancyfoot[R]{\sffamily\color{teal}\bfseries\footnotesize \thepage\quad /\quad 7}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\topic}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{s\thepage}\noindent{\sffamily\bfseries\color{teal}\small #1}\par\vspace{2pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\large\color{teal}\bfseries #1\par}\nopagebreak}
+\newcommand{\panel}[1]{\par\vspace{3pt}\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{ink}#1\end{minipage}}\endgroup\par\vspace{3pt}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Div}{\mathop{\rm div}}
+\newcommand{\partd}{\partial}
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{Main result}{start}
+{\fontsize{21}{24}\selectfont\bfseries\raggedright A quadratic foliation with one invariant conic and unbounded index candidates\par}
+{\normalsize\bfseries Amos Poznanski\par}
+\textbf{Abstract.} We construct a quadratic foliation of the complex projective plane whose only irreducible invariant curve is a conic. At a rational parameter the seven singularities are nondegenerate, yet Coutinho's two index equations admit every positive multiple of ten as a candidate degree. We give two proofs of the classification and a Lean formalization of the fixed example.
+\sub{The family}
+Throughout, curves lie in $\mathbb P^2(\CC)$. For a real parameter $0<|\theta|<1/2$ consider the homogeneous quadratic vector field
+\[
+\begin{aligned}
+ V_X&=-5\theta XY+8\theta XZ-Y^2+4Z^2,\\
+ V_Y&=16\theta X^2-5XY+8XZ-5\theta Y^2-8\theta YZ,\\
+ V_Z&=-10\theta X^2-2XY+5XZ+5\theta YZ+8\theta Z^2.
+\end{aligned}
+\]
+A nonzero homogeneous polynomial $F$ of degree $m$ is invariant if $VF=KF$ for a linear form $K$, possibly zero. The only such polynomials are constant multiples of powers of $H=YZ-X^2$. In particular the only irreducible invariant curve is a smooth conic. There is no invariant straight line.
+
+At $\theta=1/5$ the foliation has seven nondegenerate singularities. For every $m=10\ell$ with $\ell$ a positive integer, Coutinho's two index equations admit nonnegative integer data. With the same homogeneous cofactor $K=0$, the local equation has a reduced analytic solution at each of the four selected singularities and a unit at the other three. There is no reduced invariant of degree $m$.
+\sub{What this means for Coutinho}
+Section 5 of Coutinho's public manuscript [1] identifies a gap in its examples. The desired foliation should have finitely many algebraic solutions while the index strategy fails to bound their degrees. This field meets those conditions. A rational first integral is impossible, since its distinct generic fibers would yield infinitely many invariant curves.
+\sub{Scope}
+Page 2 distinguishes local multiplicity from intersection order. Pages 3 and 4 prove the classification. Pages 5 and 6 give related examples. At $\theta=1/5$ the ancillary Lean proof checks the polynomial classification, singularities and index sums. The local analytic statements and parameter family are proved here in writing.
+\topic{02 \quad LOCAL DATA}{Intersection order and local multiplicity}
+In $Z=1$ write $t=X/Z$ and $h=Y/Z-t^2$. Direct substitution gives $VH=0$. Euler's formula for homogeneous functions gives $Wf=Gf$ for $f=F(t,t^2+h,1)$, with
+\[
+\begin{aligned}
+ W&=(a+ch-h^2)\partial_t+h(b+dh)\partial_h,\qquad G=K-mV_Z,\\
+ a&=(t^2-1)(t^2-4),& b&=a'+\theta(10t^2-16),\\
+ c&=-10\theta t,& d&=4t-10\theta,\qquad -2V_Z=b+dh .
+\end{aligned}
+\]
+Here $K,V_Z$ are evaluated in this chart. At a root $r$ of $a$ on $h=0$ the tangent and normal eigenvalues are $\lambda=a'(r)$ and $\mu=b(r)$. Fix $\theta=1/5$, $K=0$, $m=10\ell$ and $p=5\mu/\lambda$. The last three columns are divided by $\ell$.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$r$ & $p$ & Intersection with $H$ & Multiplicity & LL pair (tangent, normal)\\
+\midrule
+$-2$ & 3 & 3 & 3 & $(3,0)$\\
+$-1$ & 4 & 4 & 4 & $(4,0)$\\
+$1$ & 6 & 6 & 5 & $(0,5)$\\
+$2$ & 7 & 7 & 5 & $(0,5)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{Why these pairs occur}
+Both eigenvalues lie on the same ray and neither ratio is an integer. The nonresonant Poincaré linearization theorem applies [5]. In analytic diagonal coordinates $(\xi,\eta)$, the conic is $\eta=0$ since an invariant graph tangent to that axis could have a nonzero higher term only if $\mu/\lambda$ were an integer. Take
+\[
+  P=\prod_{j=1}^{\ell}(\xi^p-c_j\eta^5)
+\]
+with distinct nonzero $c_j$. Each factor is irreducible by coprimality. The lowest total degree gives the pair in the table, whereas restriction to $\eta=0$ gives order $p\ell$. The weight is $w=p\ell\lambda=5\ell\mu=G(r,0)$. Multiply $P$ by $\exp L$ where $WL=G-w$ in the new coordinates. Divide each nonconstant coefficient by $j\lambda+k\mu$ for its monomial $\xi^j\eta^k$. Its modulus is at least $(j+k)\min(|\lambda|,|\mu|)$, so the series converges.
+\sub{The two index sums}
+The indices in [1] are $w(\lambda+\mu)/(\lambda\mu)$ and $w^2/(\lambda\mu)$. For the four nodes they sum to $\ell\sum(p+5)=4m$ and $\ell^2\sum 5p=m^2$. The four points are rational singleton blocks with distinct first coordinates. The remaining three form a disjoint cubic block by page 3. Algorithm 4.2 allows omission of the remaining block, where $H^{5\ell}$ is a local unit. The global polynomial $H^{5\ell}$ has repeated factors. The separately chosen germs need not fit together into one reduced curve.
+\topic{03 \quad FIXED EXAMPLE}{A proof using one transverse derivative}
+Take $\theta=1/5$. Suppose $H\nmid F$ and $m>0$. Thus $f_0=f(t,0)\ne0$. Write $K=uX+vY+wZ$ and $g=ut+vt^2+w+mb/2$. Since $f_0'/f_0=g/a$, each $g(r)/a'(r)$ is an integer. Interpolation of $ut+vt^2+w$ at any three roots gives $u,v,w\in\QQ$ even for complex $F$.
+\sub{Three more singularities determine the cofactor}
+At $Z=0$, radiality requires $X(X+Y)=0$. Substitution excludes both possibilities. Off $H$, radiality forces $V=0$ by $VH=0$. In $Z=1$, the reduced lexicographic basis of the three components, with $y>x$, gives
+\[
+ y=2x^2-x-2,\qquad P(x)=x^3-x^2/2-2x+1/10=0 .
+\]
+The cubic $10P$ has no root modulo 11. Hence there are three conjugate, noncollinear points off $H$. For the Jacobian of $(V_X-xV_Z,V_Y-yV_Z)$ there, reduction gives
+\[
+ T=\operatorname{tr}J=-4x^2+2x+36/5,\quad
+ B=\det J=243x^2/5-162x/5-3303/25.
+\]
+Both are nonzero. The field norm of $T^2-4B$ from $\QQ[x]/(P)$ to $\QQ$, computed by the resultant with monic $P$, is $161579432592/15625$. The numerator lies strictly between $401969^2$ and $401970^2$ and the denominator is $125^2$. Thus the eigenvalues are distinct and exchanged by conjugation over the cubic field.
+
+The lowest nonzero homogeneous term of the local equation is an eigenvector for the linearized derivation. Thus $K(x,y,1)=j\lambda+k\mu$ for some nonnegative integers $j,k$, since $V_Z=0$ there. The left side lies in the cubic field, so conjugation gives $j=k=i$. Now $T=D(x,y,1)$ with $D=\Div V=-2Y+16Z/5$. Rationality transports $K=iD$ at one point to all three. Noncollinearity gives this identity of linear forms.
+\sub{The obstruction}
+Put $R=f_h(t,0)/f_0$. Differentiation gives $aR'+bR=v+md/2-cg/a$. Its poles are at roots of $a$, at worst simple since a pole of order $s$ has multiplier $a'(r)(p/5-s)\ne0$. No polynomial part is possible since degree $k\ge0$ gives growth $t^{k+3}$ against $O(t)$. Therefore the principal parts determine $R$ uniquely.
+
+For $K=iD$, the rational function $[m(t+5)-2it]/a$ matches those parts. Indeed substituting it gives left minus right equal to $-2m(t+1)$, with no poles. This cannot vanish. Thus $H\mid F$. Division by $H$ preserves $K$ and induction proves the classification.
+\topic{04 \quad UNIFORM PROOF}{Checking the full parameter interval}
+For general $\theta$ we avoid the cubic-field argument. Keep $H\nmid F$, $g$ and $f_0$ as on page 3. In $\CC(t)[[h]]$ put $\log(f/f_0)=\sum_{j\ge1}R_j h^j$, and write $L_j R=aR'+jbR$. Comparing coefficients of $Wf/f=G$ gives
+\[
+\begin{aligned}
+ L_1R_1&=v+md/2-cg/a,\\
+ L_2R_2&=g/a-cR_1'-dR_1,\\
+ L_3R_3&=R_1'-cR_2'-2dR_2 .
+\end{aligned}
+\]
+Only roots of $a$ can be zeros of $f_0$, hence only these can be finite poles. In root order the normal ratios $\beta=b(r)/a'(r)$ are $1-2\theta,1-\theta,1+\theta,1+2\theta$. A pole of order $s$ on the left has multiplier $a'(r)(j\beta-s)$. Thus $R_1$ has at most simple poles. For $R_2$ a pole above order two requires $2\beta=3$, possible only at $\theta=\pm1/4$. For each $R_j$ a polynomial part of degree $k$ gives leading multiplier $k+4j$ in degree $k+3$, impossible by the right sides successively.
+\sub{Ordinary parameters}
+Use $R_1=r/a$, $R_2=s/a^2$ with $\deg r\le3$, $\deg s\le7$. Take left minus right in the first two equations and multiply by $a,a^2$, respectively. Extract coefficients of powers 0 through 5 and 0 through 9. Use columns $u,v,w,m$ followed by coefficients of $r,s$ in ascending order. The determinant is
+\[
+\begin{aligned}
+ 12366485913600\,\theta^8 (125\theta^2+46)
+ (100000\theta^6+112000\theta^4+26068\theta^2+1017).
+\end{aligned}
+\]
+Each of the 16 columns has degree at most two in $\theta$. Checking this identity at all integers from $-16$ to $16$ proves it identically by interpolation. It is positive on the stated real interval excluding zero, hence forces $m=0$.
+\sub{Two exceptional parameters}
+Write $e=t-2\operatorname{sign}(\theta)$. At its root $R_2$ has pole order at most three, and $3\beta=9/2$ bounds the pole of $R_3$ by the right side's order four. Elsewhere $3\beta\le15/4$ gives order at most three. Set $R_2=s/(a^2e)$, $R_3=p/(a^3e)$ with degrees at most 8 and 12 for $s,p$. Clear by $a,a^2e,a^3e$. Keep the earlier row ranges and add 0 through 13 for the last equation. Multiplying the matrix by 8 gives an integer matrix with determinant $38,63\bmod101$ for the positive and negative signs respectively. Thus $m=0$ here too.
+
+As before, divide out $H$ to finish. A common curve of zeros of $(X,Y,Z)\wedge V$ would be invariant by radiality, and $H$ is generically regular. The projective degree is therefore two. At $\theta=0$ the additional integral $(Y-Z)(Y-4Z)$ explains the exclusion.
+\topic{05 \quad COMPARISON}{A comparison from Lotka--Volterra systems}
+Moulin Ollagnier [2] derived restrictions on strict Darboux polynomials using expansions along coordinate lines. Here we rederive the needed equations for a specific choice. The application to Coutinho's question is a deduction in this review.
+\[
+ D=(x(Cy+z),y(Az+x),z(Bx+y)),\qquad A=B=2/7,\quad C=7/2.
+\]
+Assume an invariant homogeneous polynomial of degree $m>0$ with cofactor $\lambda x+\mu y+\nu z$ has no coordinate factor. In $z=1$ write $h=x,t=y$, $f_0=f(0,t)$ and $R=f_h(0,t)/f_0$. The chart components are $Wt=t[A-t+(1-B)h]$ and $Wh=h[1+(C-1)t-Bh]$. The cofactor here is $\lambda h+\mu t+\nu-m(t+Bh)$. Hence
+\[
+\begin{aligned}
+ f_0'/f_0&=\frac{(\mu-m)t+\nu}{t(A-t)},\\
+ t(A-t)R'+[1+(C-1)t]R&=\lambda-mB-(1-B)\frac{(\mu-m)t+\nu}{A-t}.
+\end{aligned}
+\]
+\sub{A short exclusion proof}
+A pole of order $s$ at zero would require $1-sA=0$, impossible. At $A$ the multiplier $1+(C-1)A+sA$ is positive, allowing at most a simple pole. All other finite points are ordinary. At infinity a polynomial part of degree $k$ would require $C-1-k=0$. These exclusions hold for all cyclic permutations. Substituting $R=r/(t-A)$ and eliminating $r$ by matching residue and constant gives
+\[
+ (1+AC)\lambda+(1-B)\mu-C(1-B)\nu=m(1+ABC).
+\]
+Cyclic permutation of both triples gives two more equations. Their matrix has determinant $162/49$, with solution $(\lambda,\mu,\nu)=m(9/14,9/4,9/14)$. But the first equation for $f_0$ at infinity gives $\deg f_0=m-\mu<0$. Consequently the only irreducible invariant curves are the three coordinate lines.
+\sub{Unbounded local candidates}
+The seven singularities are the coordinate points, $(0,A,1),(1,0,B),(C,1,0)$ and $(1+CA-A,1+AB-B,1+BC-C)$. This follows by equating the radial ratios on each nonzero coordinate. All have nonzero Jacobian determinant as recorded in the checks. On $z=0$ the three normal ratios are $2/7,2/7,3/7$. Take $m=7\ell$ and the cofactor $m(Bx+y)$ of $z^m$. As on page 2 use $\xi^p-c_j\eta^7$ for $p=2,2,3$, and units elsewhere. The sums are $28\ell$ and $49\ell^2$. A generic rational chart puts all points at finite, distinct first coordinates. No reduced degree above three is realized.
+\topic{06 \quad FINITE COVER}{Removing lines from the comparison}
+\panel{A finite cover gives another way to remove invariant lines. This construction tests how much originality can be attributed to the absence of lines alone. It uses the example on page 5 and is a deduction of this review.}
+\sub{A concrete finite map}
+Let $q=(x,y,z)^\top$ and write $\Omega=(q\times D)\cdot dq$ for the projective form on page 5. Take the degree-four map with quadratic coordinates
+\[
+ \pi([u:v:w])=[T(u^2,v^2,w^2)^\top],\qquad
+ T=\begin{pmatrix}1&1&1\\1&2&3\\1&4&9\end{pmatrix}.
+\]
+It branches over the three lines through pairs of columns. For every singular point $q$ of the base, all entries of $T^{-1}q$ are nonzero. On $q=T_j+tT_k$, for cyclic $(i,j,k)$, the coefficients of $7\Omega$ with respect to $dt$ are
+\[
+\begin{array}{lr}
+ -651t^2-1042t-376 & \Delta=106660,\\
+ 135t^2+800t+633 & \Delta=298180,\\
+ -128t^2-170t-45 & \Delta=5860.
+\end{array}
+\]
+Consequently each branch line is noninvariant with two simple tangencies away from its vertices. The seven base singularities give 28 simple singularities upstairs.
+\sub{Ramification creates only simple singularities}
+Locally along a branch write $\Omega=a\,dU+b\,dt$ and $\pi(s,t)=(s^2,t)$. A zero on $s=0$ requires $b=0$. Then $a\ne0$, $b_t\ne0$, so $2sa\,ds+b\,dt$ has invertible linear part. Each of six tangencies lifts to two such points. At the three vertices the local map squares both coordinates. Both coefficients of the base form are nonzero by the endpoint checks above, giving another three simple zeros. The pullback has only $28+12+3=43$ zeros, so there is no divisorial factor. Its coefficients have degree seven, giving foliation degree six.
+\sub{Three conics and the same obstruction}
+An invariant curve off the ramification divisor maps to an invariant curve since the map is finite and locally invertible at its generic point. Ramification components are generically transverse by the same local form. Thus only the preimages of the three coordinate lines occur. Each is a smooth diagonal conic since all entries of $T$ are nonzero.
+
+Pull back $z^{7\ell}$ to specify the cofactor at degree $m=14\ell$. The 12 points above the three nodes on $z=0$ are unramified and admit the pulled-back reduced germs. Elsewhere at singularities the power is a unit. The sums multiply by four to give $8m$ and $m^2$. No reduced degree above six is realized. This example has larger foliation degree and more invariant curves than the quadratic family.
+\topic{07 \quad DISCUSSION}{Comparison and verification}
+\sub{Relation to earlier work}
+Lins Neto [4] exhibited families with fixed local analytic singularity types and strikingly different global integrability behavior. The restriction method of [2] also predates this work. Pages 5 and 6 use that setting for comparison. The applications there are not attributed to the earlier authors.
+
+Our construction combines a quadratic family, a unique invariant conic and an explicit unbounded set of admissible degrees at a rational parameter. It leaves the general effective Poincaré problem open. We make no priority claim.
+\sub{Formal verification at $\theta=1/5$}
+In the ancillary file \textsf{Lean/Coutinho.lean}, the theorem \textsf{Conic.coutinho} treats the field multiplied by ten. This rescales the cofactor and preserves characteristic ratios. The proof passes to the chart of page 2 and uses two transverse equations. Root multiplicities give polynomial auxiliary functions of degrees at most two and four. An exact linear combination of coefficient equations forces the remaining degree to vanish. The proof returns to homogeneous polynomials by the chain rule and Euler's identity.
+
+The formal statement uses the four specified singleton contributions. Identifying this selection with the allowed choices in [1] is a reading of Algorithms 4.1 and 4.2. The Lean proof does not implement a general block factorization algorithm.
+\sub{Reproducibility and disclosure}
+Run \emph{python audit.py} in the ancillary directory with SymPy 1.14.0 and assertions enabled. The script tests algebraic identities, determinants, ratios and branch data. The Lean directory includes the proof, build instructions and verification transcript.
+
+OpenAI ChatGPT and Codex assisted substantially with the mathematical arguments, formalization, computations, tests and drafting. This preprint has not undergone independent peer review.
+\sub{Sources}
+{\small
+[1] S.\,C. Coutinho, \href{https://ic.ufrj.br/~collier/artigos/algoPoincare.pdf}{\emph{Bounding solutions of differential equations}}, public manuscript dated 6 February 2017, \S\S2, 4--5, especially Algorithms 4.1 and 4.2.\par
+[2] J. Moulin Ollagnier, \href{https://www.lix.polytechnique.fr/~moulin/papiers/40.Liouvillian_Integration_of_the_Lotka_Volterra_System.pdf}{\emph{Liouvillian Integration of the Lotka--Volterra System}}, Qual. Theory Dyn. Syst. 2 (2001), 307--358. See \S7 and Proposition 31.\par
+[3] J. Moulin Ollagnier, \href{https://www.lix.polytechnique.fr/~moulin/papiers/47.Corrections_and_Complements_to_Liouvillian_Integration_of_the_Lotka_Volterra_System.pdf}{\emph{Corrections and Complements to Liouvillian Integration of the Lotka--Volterra System}}. Page 5 verifies the special case directly.\par
+[4] A. Lins Neto, \href{https://doi.org/10.1016/S0012-9593(02)01089-3}{\emph{Some examples for the Poincaré and Painlevé problems}}, Ann. Sci. École Norm. Sup. 35 (2002), 231--266.\par
+[5] Y. Ilyashenko and S. Yakovenko, \emph{Lectures on Analytic Differential Equations}, Graduate Studies in Mathematics 86, AMS (2008), Poincaré normalization theorem.}
+\end{document}

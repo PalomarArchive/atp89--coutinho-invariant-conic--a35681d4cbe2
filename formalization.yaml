@@ -1,0 +1,84 @@
+version: v0.4
+project:
+  name: Unbounded index candidates for a quadratic foliation with a single invariant conic
+  description: For an explicit quadratic field over the complex numbers, every nonzero homogeneous
+    invariant form with a linear cofactor is a scalar multiple of a power of one irreducible conic.
+    The only positive squarefree degree is two, yet every positive multiple of ten meets the stated
+    index conditions.
+  authors:
+  - Amos Poznanski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Amos Poznanski
+classification:
+  arxiv:
+  - math.DS
+  msc2020:
+  - 32S65
+sources:
+- title: A quadratic foliation with one invariant conic and unbounded index candidates
+  authors:
+  - Amos Poznanski
+  type: paper
+  location: paper.pdf in this repository
+  relationship: formalizes
+  license: Apache-2.0
+  author_endorsement: participated
+  note: Companion manuscript dated 14 December 2026. The theorem treats the fixed parameter θ = 1/5.
+    It encodes the two sums and local bounds directly. The identification with the published algorithms,
+    the local analytic construction and the family argument remain separate written arguments.
+- title: Bounding solutions of differential equations
+  authors:
+  - S. C. Coutinho
+  type: paper
+  id: https://ic.ufrj.br/~collier/artigos/algoPoincare.pdf
+  location: https://ic.ufrj.br/~collier/artigos/algoPoincare.pdf
+  relationship: background
+  license: unknown
+  note: Source of the question and terminology. No endorsement is claimed.
+related_formalizations: []
+status:
+  scope: The theorem treats the fixed parameter θ = 1/5. It encodes the two sums and local bounds
+    directly. The identification with the published algorithms, the local analytic construction and
+    the family argument remain separate written arguments. The counts refer to Solution. The independent
+    Challenge uses one placeholder per target.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI ChatGPT
+    - OpenAI Codex
+    framework: Lean 4 and Mathlib
+    tool_setup: Interactive research, symbolic calculations with Python, Lean tactics and compiler
+      feedback.
+    prompting_notes: Explore the proposed structure, test examples, construct the proof and audit
+      its scope.
+  spend_usd: not tracked
+  notes: OpenAI ChatGPT and Codex assisted substantially with the mathematical arguments, computations,
+    Lean proofs, checks and writing. Amos Poznanski directed the research. Specific model versions
+    for the earlier work were not consistently recorded.
+fidelity:
+  divergences: The theorem treats the fixed parameter θ = 1/5. It encodes the two sums and local
+    bounds directly. The identification with the published algorithms, the local analytic construction
+    and the family argument remain separate written arguments.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: Internal comparison of the theorem statements with the manuscript and local Lean compilation.
+    No independent peer review or priority determination is claimed.
+alignment:
+  namespace: Conic
+  statements:
+  - source: Sections 2, 3 and 7
+    lean: Conic.coutinho
+    module: Solution
+    status: proved
+    note: The fixed field, its singularities, classification and index mismatch.
+acknowledgements: Lean and Mathlib contributors, the Palomar template authors, and the authors cited
+  in the companion manuscript.
